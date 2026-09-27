@@ -65,12 +65,18 @@ kubectl apply -k longhorn/overlays/$ENVIRONMENT/
 # - sonarr-config-volume            1Gi
 # - uptime-kuma-data-volume         5Gi
 
+# helmfile apply -f multus/helmfile.yaml
+# kubectl apply -f multus/network-attachment-definition.yaml
+# # wait for multus & network-attachment-definition
+# kubectl apply -f multus/sample-pod.yaml
+# ping 192.168.50.200
+# kubectl delete -f multus/sample-pod.yaml
 
 kubectl apply -f cloudnative-pg/namespace.yaml
 helmfile apply -f cloudnative-pg/helmfile.yaml
-# kubectl apply -f cloudnative-pg/cluster-example.yaml
+# kubectl apply -f cloudnative-pg/example.yaml
 # kubectl get pods -l cnpg.io/cluster=cluster-example
-# kubectl delete -f cloudnative-pg/cluster-example.yaml
+# kubectl delete -f cloudnative-pg/example.yaml
 
 kubectl apply -f pgadmin/claim.yaml
 kubectl apply -f pgadmin/deployment.yaml
