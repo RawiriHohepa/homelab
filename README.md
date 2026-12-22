@@ -26,11 +26,12 @@ kubectl apply -k traefik/overlays/$ENVIRONMENT/
 kubectl apply -f cert-manager/secret.yaml
 kubectl apply -f cert-manager/acme-staging/issuer.yaml
 kubectl apply -k cert-manager/acme-staging/overlays/$ENVIRONMENT/
-# verify staging cert was issued successfully
+# verify staging cert was issued successfully - go to https://nginx-staging.local.hohepa.dev (or https://nginx-staging.test.local.hohepa.dev)
 kubectl delete -k cert-manager/acme-staging/overlays/$ENVIRONMENT/
 
 kubectl apply -f cert-manager/acme-production/issuer.yaml
 kubectl apply -k cert-manager/acme-production/overlays/$ENVIRONMENT/
+# verify cert was issued successfully - go to https://nginx.local.hohepa.dev (or https://nginx.test.local.hohepa.dev)
 
 kubectl apply -f tailscale/namespace.yaml
 kubectl apply -f tailscale/secret.yaml
@@ -122,7 +123,7 @@ kubectl create secret generic rundeck-admin-acl  -n services --from-file=rundeck
 kubectl apply -f rundeck/secrets.yaml
 kubectl apply -f rundeck/claim.yaml
 kubectl apply -f rundeck/service.yaml
-kubectl apply -f rundeck/deployment-minio.yaml
+# kubectl apply -f rundeck/deployment-minio.yaml
 kubectl apply -f rundeck/deployment-mysql.yaml
 kubectl apply -f rundeck/deployment-rundeck.yaml # or deployment-rundeck-test.yaml
 kubectl apply -f rundeck/ingress.yaml # or ingress-test.yaml
