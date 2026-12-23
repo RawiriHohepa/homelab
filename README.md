@@ -88,6 +88,7 @@ kubectl apply -f minio/namespace.yaml
 kubectl apply -f minio/claim.yaml
 helmfile apply -f minio/helmfile.yaml
 kubectl apply -f minio/ingress.yaml # or ingress-test.yaml
+kubectl apply -f minio/service.yaml
 kubectl apply -f minio/secret.yaml
 # If first time, manually create cloudnative-pg-backups bucket through dashboard
 

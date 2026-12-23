@@ -1,8 +1,8 @@
 # https://github.com/minio/minio/blob/master/helm/minio/values.yaml
 image:
-  tag: RELEASE.2025-09-07T16-13-09Z-cpuv1
+  tag: RELEASE.2026-12-16T00-00-00Z
 mcImage:
-  tag: RELEASE.2025-08-13T08-35-41Z-cpuv1
+  tag: RELEASE.2026-12-16T00-00-00Z
 
 mode: standalone
 
