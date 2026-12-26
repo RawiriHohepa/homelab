@@ -7,7 +7,7 @@ metadata:
     kubernetes.io/ingress.class: traefik-external
     gethomepage.dev/enabled: "true"
     gethomepage.dev/href: https://radarr.local.hohepa.dev
-    gethomepage.dev/group: Servarr
+    gethomepage.dev/group: HexOS
     gethomepage.dev/name: Radarr
     gethomepage.dev/icon: radarr.png
     gethomepage.dev/app: radarr
@@ -19,6 +19,19 @@ spec:
       kind: Rule
       services:
         - name: radarr
-          port: 7878
+          port: 30025
   tls:
     secretName: local-hohepa-dev-tls
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: radarr
+  namespace: services
+spec:
+  type: ExternalName
+  ports:
+  - name: http
+    port: 30025
+  externalName: 192.168.50.10
