@@ -34,6 +34,6 @@ spec:
           claimName:  calibre-web-config-claim
       - name: calibre-web-books-nfs
         nfs:
-          server: 192.168.50.10
+          server: 192.168.50.11
           path: /mnt/HDDs/Calibre/Rawiri
           readOnly: true

@@ -43,4 +43,4 @@ spec:
   ports:
   - name: http
     port: 30013
-  externalName: 192.168.50.10
+  externalName: 192.168.50.11
