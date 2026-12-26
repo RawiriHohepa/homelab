@@ -44,8 +44,6 @@ kubectl apply -k longhorn/overlays/$ENVIRONMENT/
 # restore volumes from backup or create manually
 # prod:
 # - apprise-config-volume           512Mi
-# - audiobookshelf-config-volume    512Mi
-# - audiobookshelf-metadata-volume  512Mi
 # - calibre-web-config-volume       5Gi
 # - homebox-data-volume             512Mi
 # - minio-data-volume               5Gi
@@ -136,11 +134,6 @@ kubectl apply -f servarr/readarr/claim.yaml
 kubectl apply -f servarr/readarr/deployment.yaml
 kubectl apply -f servarr/readarr/service.yaml
 kubectl apply -f servarr/readarr/ingress.yaml # or ingress-test.yaml
-
-kubectl apply -f audiobookshelf/claim.yaml
-kubectl apply -f audiobookshelf/deployment.yaml
-kubectl apply -f audiobookshelf/service.yaml
-kubectl apply -f audiobookshelf/ingress.yaml # or ingress-test.yaml
 
 ./sponsor-block-tv/generate-config.sh # if needed
 # copy config.json into config.yaml

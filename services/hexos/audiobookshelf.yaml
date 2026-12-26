@@ -6,8 +6,8 @@ metadata:
   annotations:
     kubernetes.io/ingress.class: traefik-external
     gethomepage.dev/enabled: "true"
-    gethomepage.dev/href: https://audiobookshelf.test.local.hohepa.dev
-    gethomepage.dev/group: Services
+    gethomepage.dev/href: https://audiobookshelf.local.hohepa.dev
+    gethomepage.dev/group: HexOS
     gethomepage.dev/name: Audiobookshelf
     gethomepage.dev/icon: audiobookshelf.png
     gethomepage.dev/app: audiobookshelf
@@ -15,10 +15,23 @@ spec:
   entryPoints:
     - websecure
   routes:
-    - match: Host(`audiobookshelf.test.local.hohepa.dev`)
+    - match: Host(`audiobookshelf.local.hohepa.dev`)
       kind: Rule
       services:
         - name: audiobookshelf
-          port: 80
+          port: 30067
   tls:
-    secretName: test-local-hohepa-dev-tls
+    secretName: local-hohepa-dev-tls
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: audiobookshelf
+  namespace: services
+spec:
+  type: ExternalName
+  ports:
+  - name: http
+    port: 30067
+  externalName: 192.168.50.11
