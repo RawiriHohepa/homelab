@@ -124,7 +124,7 @@ kubectl create secret generic rundeck-admin-acl  -n services --from-file=rundeck
 kubectl apply -f rundeck/secrets.yaml
 kubectl apply -f rundeck/claim.yaml
 kubectl apply -f rundeck/service.yaml
-# kubectl apply -f rundeck/deployment-minio.yaml
+kubectl apply -f rundeck/deployment-minio.yaml
 kubectl apply -f rundeck/deployment-mysql.yaml
 kubectl apply -f rundeck/deployment-rundeck.yaml # or deployment-rundeck-test.yaml
 kubectl apply -f rundeck/ingress.yaml # or ingress-test.yaml

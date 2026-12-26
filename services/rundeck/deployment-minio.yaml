@@ -20,7 +20,7 @@ spec:
           claimName: rundeck-minio-storage-claim
       containers:
       - name: rundeck-minio
-        image: minio/minio:RELEASE.2025-05-24T17-08-30Z
+        image: pgsty/silo:RELEASE.2026-12-16T00-00-00Z
         args:
         - server
         - /data
@@ -41,35 +41,35 @@ spec:
         - name: rundeck-minio-storage
           mountPath: "/data"
 
----
-apiVersion: batch/v1
-kind: Job
-metadata:
-  name: rundeck-minio-create-bucket
-  namespace: services
-spec:
-  completions: 1
-  template:
-    metadata:
-      name: rundeck-minio-create-bucket
-    spec:
-      restartPolicy: Never
-      containers:
-      - name: rundeck-minio-bucket
-        image: minio/mc:RELEASE.2025-05-21T01-59-54Z.hotfix.e98f1ead
-        env:
-        - name: MINIO_URL
-          value: "http://rundeck-minio.services.svc.cluster.local:9000"
-        - name: MINIO_ACCESS_KEY
-          valueFrom:
-            secretKeyRef:
-              name: rundeck-secrets
-              key: minio-access-key
-        - name: MINIO_SECRET_KEY
-          valueFrom:
-            secretKeyRef:
-              name: rundeck-secrets
-              key: minio-secret-key
-        - name: MINIO_BUCKET
-          value: "rundeck"
-        command: ["/bin/sh","-c","sleep 30 && mc config host add miniorundeck $MINIO_URL $MINIO_ACCESS_KEY $MINIO_SECRET_KEY  && mc mb miniorundeck/$MINIO_BUCKET --ignore-existing"]
+# ---
+# apiVersion: batch/v1
+# kind: Job
+# metadata:
+#   name: rundeck-minio-create-bucket
+#   namespace: services
+# spec:
+#   completions: 1
+#   template:
+#     metadata:
+#       name: rundeck-minio-create-bucket
+#     spec:
+#       restartPolicy: Never
+#       containers:
+#       - name: rundeck-minio-bucket
+#         image: pgsty/mc:latest
+#         env:
+#         - name: MINIO_URL
+#           value: "http://rundeck-minio.services.svc.cluster.local:9000"
+#         - name: MINIO_ACCESS_KEY
+#           valueFrom:
+#             secretKeyRef:
+#               name: rundeck-secrets
+#               key: minio-access-key
+#         - name: MINIO_SECRET_KEY
+#           valueFrom:
+#             secretKeyRef:
+#               name: rundeck-secrets
+#               key: minio-secret-key
+#         - name: MINIO_BUCKET
+#           value: "rundeck"
+#         command: ["/bin/sh","-c","sleep 30 && mc config host add miniorundeck $MINIO_URL $MINIO_ACCESS_KEY $MINIO_SECRET_KEY  && mc mb miniorundeck/$MINIO_BUCKET --ignore-existing"]
