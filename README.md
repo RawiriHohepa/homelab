@@ -46,7 +46,6 @@ kubectl apply -k longhorn/overlays/$ENVIRONMENT/
 # - apprise-config-volume           512Mi
 # - audiobookshelf-config-volume    512Mi
 # - audiobookshelf-metadata-volume  512Mi
-# - bazarr-config-volume            1Gi
 # - calibre-web-config-volume       5Gi
 # - homebox-data-volume             512Mi
 # - minio-data-volume               5Gi
@@ -137,11 +136,6 @@ kubectl apply -f servarr/readarr/claim.yaml
 kubectl apply -f servarr/readarr/deployment.yaml
 kubectl apply -f servarr/readarr/service.yaml
 kubectl apply -f servarr/readarr/ingress.yaml # or ingress-test.yaml
-
-kubectl apply -f servarr/bazarr/claim.yaml
-kubectl apply -f servarr/bazarr/deployment.yaml
-kubectl apply -f servarr/bazarr/service.yaml
-kubectl apply -f servarr/bazarr/ingress.yaml # or ingress-test.yaml
 
 kubectl apply -f audiobookshelf/claim.yaml
 kubectl apply -f audiobookshelf/deployment.yaml

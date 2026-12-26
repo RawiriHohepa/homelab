@@ -6,8 +6,8 @@ metadata:
   annotations:
     kubernetes.io/ingress.class: traefik-external
     gethomepage.dev/enabled: "true"
-    gethomepage.dev/href: https://bazarr.test.local.hohepa.dev
-    gethomepage.dev/group: Servarr
+    gethomepage.dev/href: https://bazarr.local.hohepa.dev
+    gethomepage.dev/group: HexOS
     gethomepage.dev/name: Bazarr
     gethomepage.dev/icon: bazarr.png
     gethomepage.dev/app: bazarr
@@ -15,10 +15,23 @@ spec:
   entryPoints:
     - websecure
   routes:
-    - match: Host(`bazarr.test.local.hohepa.dev`)
+    - match: Host(`bazarr.local.hohepa.dev`)
       kind: Rule
       services:
         - name: bazarr
-          port: 6767
+          port: 30046
   tls:
-    secretName: test-local-hohepa-dev-tls
+    secretName: local-hohepa-dev-tls
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bazarr
+  namespace: services
+spec:
+  type: ExternalName
+  ports:
+  - name: http
+    port: 30046
+  externalName: 192.168.50.10
