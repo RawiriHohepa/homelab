@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: sponsor-block-tv
-        image: dmunozv04/isponsorblocktv:v2.5.3
+        image: dmunozv04/isponsorblocktv:v2.9.0
         volumeMounts:
         - name: sponsor-block-tv-config
           mountPath: /app/data/config.json
