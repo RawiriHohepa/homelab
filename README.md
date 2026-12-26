@@ -49,8 +49,6 @@ kubectl apply -k longhorn/overlays/$ENVIRONMENT/
 # - bazarr-config-volume            1Gi
 # - calibre-web-config-volume       5Gi
 # - homebox-data-volume             512Mi
-# - jellyfin-config-volume          10Gi
-# - jellyfin-media-volume           2.5Gi
 # - minio-data-volume               5Gi
 # - pgadmin-config-volume           512Mi
 # - price-buddy-storage-volume      512Mi
@@ -108,14 +106,6 @@ kubectl apply -f calibre-web/claim.yaml
 kubectl apply -f calibre-web/deployment.yaml
 kubectl apply -f calibre-web/service.yaml
 kubectl apply -f calibre-web/ingress.yaml # or ingress-test.yaml
-
-kubectl apply -f jellyfin/claim.yaml
-# If no minio backup exists: comment recovery section and uncomment initdb section of cluster.yaml
-kubectl apply -f jellyfin/cluster.yaml
-# Wait for cluster to be created
-kubectl apply -f jellyfin/backup.yaml
-kubectl apply -f jellyfin/ingress.yaml # or ingress-test.yaml
-helmfile apply -f jellyfin/helmfile.yaml
 
 kubectl create secret generic rundeck-admin-acl  -n services --from-file=rundeck/admin-role.aclpolicy
 # populate secrets.yaml with desired passwords
