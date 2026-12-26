@@ -43,7 +43,6 @@ helmfile apply -f longhorn/helmfile.yaml
 kubectl apply -k longhorn/overlays/$ENVIRONMENT/
 # restore volumes from backup or create manually
 # prod:
-# - actual-budget-data-volume       2Gi
 # - apprise-config-volume           512Mi
 # - audiobookshelf-config-volume    512Mi
 # - audiobookshelf-metadata-volume  512Mi
@@ -140,11 +139,6 @@ kubectl apply -f home-assistant/ingress.yaml # or ingress-test.yaml
 # - Complete setup at 192.168.50.(2|3)4:8123
 # - Uncomment home-assistant-config-yaml volume & mount
 # - Delete and recreate deployment or deployment-test
-
-kubectl apply -f actual-budget/claim.yaml
-kubectl apply -f actual-budget/deployment.yaml
-kubectl apply -f actual-budget/service.yaml
-kubectl apply -f actual-budget/ingress.yaml # or ingress-test.yaml
 
 kubectl apply -f apprise/claim.yaml
 kubectl apply -f apprise/deployment.yaml
