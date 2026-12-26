@@ -7,7 +7,7 @@ metadata:
     kubernetes.io/ingress.class: traefik-external
     gethomepage.dev/enabled: "true"
     gethomepage.dev/href: https://prowlarr.local.hohepa.dev
-    gethomepage.dev/group: Servarr
+    gethomepage.dev/group: HexOS
     gethomepage.dev/name: Prowlarr
     gethomepage.dev/icon: prowlarr.png
     gethomepage.dev/app: prowlarr
@@ -19,6 +19,19 @@ spec:
       kind: Rule
       services:
         - name: prowlarr
-          port: 9696
+          port: 30050
   tls:
     secretName: local-hohepa-dev-tls
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: prowlarr
+  namespace: services
+spec:
+  type: ExternalName
+  ports:
+  - name: http
+    port: 30050
+  externalName: 192.168.50.10
