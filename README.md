@@ -53,7 +53,6 @@ kubectl apply -k longhorn/overlays/$ENVIRONMENT/
 # - readarr-config-volume           10Gi
 # - rundeck-minio-storage-volume    5Gi
 # - rundeck-mysql-storage-volume    5Gi
-# - uptime-kuma-data-volume         5Gi
 
 # helmfile apply -f multus/helmfile.yaml
 # kubectl apply -f multus/network-attachment-definition.yaml
@@ -89,11 +88,6 @@ kubectl apply -f external/
 kubectl apply -f homepage/ingress.yaml
 kubectl apply -f homepage/ingress-test.yaml
 helmfile apply -f homepage/helmfile.yaml
-
-kubectl apply -f uptime-kuma/claim.yaml
-kubectl apply -f uptime-kuma/deployment.yaml
-kubectl apply -f uptime-kuma/service.yaml
-kubectl apply -f uptime-kuma/ingress.yaml # or ingress-test.yaml
 
 kubectl apply -f calibre-web/claim.yaml
 kubectl apply -f calibre-web/deployment.yaml

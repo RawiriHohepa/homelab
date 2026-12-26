@@ -6,8 +6,8 @@ metadata:
   annotations:
     kubernetes.io/ingress.class: traefik-external
     gethomepage.dev/enabled: "true"
-    gethomepage.dev/href: https://uptime.test.local.hohepa.dev
-    gethomepage.dev/group: Services
+    gethomepage.dev/href: https://uptime.local.hohepa.dev
+    gethomepage.dev/group: HexOS
     gethomepage.dev/name: Uptime Kuma
     gethomepage.dev/icon: uptime-kuma.png
     gethomepage.dev/app: uptime-kuma
@@ -15,10 +15,23 @@ spec:
   entryPoints:
     - websecure
   routes:
-    - match: Host(`uptime.test.local.hohepa.dev`)
+    - match: Host(`uptime.local.hohepa.dev`)
       kind: Rule
       services:
         - name: uptime-kuma
-          port: 3001
+          port: 31050
   tls:
-    secretName: test-local-hohepa-dev-tls
+    secretName: local-hohepa-dev-tls
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: uptime-kuma
+  namespace: services
+spec:
+  type: ExternalName
+  ports:
+  - name: http
+    port: 31050
+  externalName: 192.168.50.11
