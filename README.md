@@ -48,7 +48,6 @@ kubectl apply -k longhorn/overlays/$ENVIRONMENT/
 # - audiobookshelf-metadata-volume  512Mi
 # - bazarr-config-volume            1Gi
 # - calibre-web-config-volume       5Gi
-# - home-assistant-config-volume    10Gi
 # - homebox-data-volume             512Mi
 # - jellyfin-config-volume          10Gi
 # - jellyfin-media-volume           2.5Gi
@@ -127,18 +126,6 @@ kubectl apply -f rundeck/deployment-minio.yaml
 kubectl apply -f rundeck/deployment-mysql.yaml
 kubectl apply -f rundeck/deployment-rundeck.yaml # or deployment-rundeck-test.yaml
 kubectl apply -f rundeck/ingress.yaml # or ingress-test.yaml
-
-kubectl apply -f home-assistant/claim.yaml
-kubectl apply -f home-assistant/configuration.yaml
-# If first time using volume, comment out home-assistant-config-yaml volume & mount
-# After starting, delete and uncomment volume & mount
-kubectl apply -f home-assistant/deployment.yaml # or deployment-test.yaml
-kubectl apply -f home-assistant/service.yaml
-kubectl apply -f home-assistant/ingress.yaml # or ingress-test.yaml
-# If first time using volume:
-# - Complete setup at 192.168.50.(2|3)4:8123
-# - Uncomment home-assistant-config-yaml volume & mount
-# - Delete and recreate deployment or deployment-test
 
 kubectl apply -f apprise/claim.yaml
 kubectl apply -f apprise/deployment.yaml

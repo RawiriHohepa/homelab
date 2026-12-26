@@ -7,7 +7,7 @@ metadata:
     kubernetes.io/ingress.class: traefik-external
     gethomepage.dev/enabled: "true"
     gethomepage.dev/href: https://home-assistant.local.hohepa.dev
-    gethomepage.dev/group: Services
+    gethomepage.dev/group: HexOS
     gethomepage.dev/name: Home Assistant
     gethomepage.dev/icon: home-assistant.png
     gethomepage.dev/app: home-assistant
@@ -22,3 +22,16 @@ spec:
           port: 8123
   tls:
     secretName: local-hohepa-dev-tls
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: home-assistant
+  namespace: services
+spec:
+  type: ExternalName
+  ports:
+  - name: http
+    port: 8123
+  externalName: 192.168.50.23
