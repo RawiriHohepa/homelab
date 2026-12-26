@@ -54,7 +54,6 @@ kubectl apply -k longhorn/overlays/$ENVIRONMENT/
 # - price-buddy-storage-volume      512Mi
 # - price-buddy-database-volume     10Gi
 # - prowlarr-config-volume          5Gi
-# - qbittorrent-config-volume       1Gi
 # - readarr-config-volume           10Gi
 # - rundeck-minio-storage-volume    5Gi
 # - rundeck-mysql-storage-volume    5Gi
@@ -134,11 +133,6 @@ kubectl apply -f homebox/backup.yaml
 kubectl apply -f homebox/deployment.yaml
 kubectl apply -f homebox/service.yaml
 kubectl apply -f homebox/ingress.yaml # or ingress-test.yaml
-
-kubectl apply -f servarr/qbittorrent/claim.yaml
-kubectl apply -f servarr/qbittorrent/deployment.yaml
-kubectl apply -f servarr/qbittorrent/service.yaml
-kubectl apply -f servarr/qbittorrent/ingress.yaml # or ingress-test.yaml
 
 kubectl apply -f servarr/readarr/claim.yaml
 kubectl apply -f servarr/readarr/deployment.yaml
