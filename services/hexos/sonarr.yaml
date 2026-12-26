@@ -6,8 +6,8 @@ metadata:
   annotations:
     kubernetes.io/ingress.class: traefik-external
     gethomepage.dev/enabled: "true"
-    gethomepage.dev/href: https://sonarr.test.local.hohepa.dev
-    gethomepage.dev/group: Servarr
+    gethomepage.dev/href: https://sonarr.local.hohepa.dev
+    gethomepage.dev/group: HexOS
     gethomepage.dev/name: Sonarr
     gethomepage.dev/icon: sonarr.png
     gethomepage.dev/app: sonarr
@@ -15,10 +15,23 @@ spec:
   entryPoints:
     - websecure
   routes:
-    - match: Host(`sonarr.test.local.hohepa.dev`)
+    - match: Host(`sonarr.local.hohepa.dev`)
       kind: Rule
       services:
         - name: sonarr
-          port: 8989
+          port: 30113
   tls:
-    secretName: test-local-hohepa-dev-tls
+    secretName: local-hohepa-dev-tls
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sonarr
+  namespace: services
+spec:
+  type: ExternalName
+  ports:
+  - name: http
+    port: 30113
+  externalName: 192.168.50.10
