@@ -1,0 +1,37 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: n8n-ingress
+  namespace: services
+  annotations:
+    kubernetes.io/ingress.class: traefik-external
+    gethomepage.dev/enabled: "true"
+    gethomepage.dev/href: https://n8n.local.hohepa.dev
+    gethomepage.dev/group: HexOS
+    gethomepage.dev/name: n8n
+    gethomepage.dev/icon: n8n.png
+    gethomepage.dev/app: n8n
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`n8n.local.hohepa.dev`)
+      kind: Rule
+      services:
+        - name: n8n
+          port: 30109
+  tls:
+    secretName: local-hohepa-dev-tls
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: n8n
+  namespace: services
+spec:
+  type: ExternalName
+  ports:
+  - name: http
+    port: 30109
+  externalName: 192.168.50.11
