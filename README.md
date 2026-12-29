@@ -44,7 +44,6 @@ kubectl apply -k longhorn/overlays/$ENVIRONMENT/
 # restore volumes from backup or create manually
 # prod:
 # - apprise-config-volume           512Mi
-# - calibre-web-config-volume       5Gi
 # - minio-data-volume               5Gi
 # - pgadmin-config-volume           512Mi
 # - price-buddy-storage-volume      512Mi
@@ -85,11 +84,6 @@ kubectl apply -f external/
 kubectl apply -f homepage/ingress.yaml
 kubectl apply -f homepage/ingress-test.yaml
 helmfile apply -f homepage/helmfile.yaml
-
-kubectl apply -f calibre-web/claim.yaml
-kubectl apply -f calibre-web/deployment.yaml
-kubectl apply -f calibre-web/service.yaml
-kubectl apply -f calibre-web/ingress.yaml # or ingress-test.yaml
 
 kubectl apply -f apprise/claim.yaml
 kubectl apply -f apprise/deployment.yaml
