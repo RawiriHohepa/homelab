@@ -51,8 +51,6 @@ kubectl apply -k longhorn/overlays/$ENVIRONMENT/
 # - price-buddy-storage-volume      512Mi
 # - price-buddy-database-volume     10Gi
 # - readarr-config-volume           10Gi
-# - rundeck-minio-storage-volume    5Gi
-# - rundeck-mysql-storage-volume    5Gi
 
 # helmfile apply -f multus/helmfile.yaml
 # kubectl apply -f multus/network-attachment-definition.yaml
@@ -93,16 +91,6 @@ kubectl apply -f calibre-web/claim.yaml
 kubectl apply -f calibre-web/deployment.yaml
 kubectl apply -f calibre-web/service.yaml
 kubectl apply -f calibre-web/ingress.yaml # or ingress-test.yaml
-
-kubectl create secret generic rundeck-admin-acl  -n services --from-file=rundeck/admin-role.aclpolicy
-# populate secrets.yaml with desired passwords
-kubectl apply -f rundeck/secrets.yaml
-kubectl apply -f rundeck/claim.yaml
-kubectl apply -f rundeck/service.yaml
-kubectl apply -f rundeck/deployment-minio.yaml
-kubectl apply -f rundeck/deployment-mysql.yaml
-kubectl apply -f rundeck/deployment-rundeck.yaml # or deployment-rundeck-test.yaml
-kubectl apply -f rundeck/ingress.yaml # or ingress-test.yaml
 
 kubectl apply -f apprise/claim.yaml
 kubectl apply -f apprise/deployment.yaml
