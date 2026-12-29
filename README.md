@@ -45,7 +45,6 @@ kubectl apply -k longhorn/overlays/$ENVIRONMENT/
 # prod:
 # - apprise-config-volume           512Mi
 # - calibre-web-config-volume       5Gi
-# - homebox-data-volume             512Mi
 # - minio-data-volume               5Gi
 # - pgadmin-config-volume           512Mi
 # - price-buddy-storage-volume      512Mi
@@ -102,15 +101,6 @@ kubectl apply -f price-buddy/claim.yaml
 kubectl apply -f price-buddy/deployment.yaml # or deployment-test.yaml
 kubectl apply -f price-buddy/service.yaml
 kubectl apply -f price-buddy/ingress.yaml # or ingress-test.yaml
-
-kubectl apply -f homebox/claim.yaml
-# If no minio backup exists: comment recovery section and uncomment initdb section of cluster.yaml
-kubectl apply -f homebox/cluster.yaml
-# Wait for cluster to be created
-kubectl apply -f homebox/backup.yaml
-kubectl apply -f homebox/deployment.yaml
-kubectl apply -f homebox/service.yaml
-kubectl apply -f homebox/ingress.yaml # or ingress-test.yaml
 
 kubectl apply -f servarr/readarr/claim.yaml
 kubectl apply -f servarr/readarr/deployment.yaml
